@@ -7,28 +7,40 @@
 #include "TestLib.generated.h"
 
 /**
- * 
+ *
  */
 UCLASS()
 class SORRYWERECLEANING_API UTestLib : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
-	
+
 
 public:
-	UFUNCTION(BlueprintPure,Category = "Unreal_DLL|Test")
+	UFUNCTION(BlueprintPure, Category = "Unreal_DLL|Test")
 	static FString HelloTest();
 
-	UFUNCTION(BlueprintCallable,Category = "Unreal_DLL|DLL")
+	UFUNCTION(BlueprintCallable, Category = "Unreal_DLL|DLL")
 	static bool LoadUnreal_DLL();
 
-	UFUNCTION(BlueprintCallable, Category="Unreal_DLL|DLL")
+	UFUNCTION(BlueprintCallable, Category = "Unreal_DLL|DLL")
 	static const float getPuddleSize();
+
+	UFUNCTION(BlueprintCallable, Category = "Unreal_DLL|DLL")
+	static const float getMarblesSize();
+
+	UFUNCTION(BlueprintCallable, Category = "Unreal_DLL|DLL")
+	static const float getMetalBinValue();
+
 
 private:
 	static void* DllHandle;
 
 	typedef const float (*GetPuddleSizeFn)();
-
 	static GetPuddleSizeFn pGetPuddleSize;
+
+	typedef const float (*GetMarblesSizeFn)();
+	static GetMarblesSizeFn pGetMarblesSize;
+
+	typedef const float (*GetMetalBinValueFn)();
+	static GetMetalBinValueFn pGetMetalBinValue;
 };
